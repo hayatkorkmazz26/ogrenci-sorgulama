@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry"><rect><x>0</x><y>0</y><width>1120</width><height>680</height></rect></property>
+  <property name="minimumSize"><size><width>800</width><height>540</height></size></property>
+  <property name="windowTitle"><string>Öğrenci Sorgulama Sistemi</string></property>
+  <property name="styleSheet"><string notr="true">QMainWindow { background: #F4F7F5; }
+QWidget#centralwidget { background: #F4F7F5; }
+QLabel { color: #18363E; font-size: 13px; }
+QLabel#lblBaslik { font-size: 25px; font-weight: bold; color: #112A36; }
+QLabel#lblAciklama { color: #537070; font-size: 14px; }
+QLabel#lblSayac { color: #187D68; font-size: 15px; font-weight: bold; }
+QGroupBox { border: 1px solid #C8DBD6; border-radius: 7px; margin-top: 10px; padding: 12px; font-weight: bold; color: #112A36; background: #FFFFFF; }
+QGroupBox::title { subcontrol-origin: margin; subcontrol-position: top left; left: 12px; padding: 0 4px; }
+QLineEdit, QComboBox, QSpinBox { border: 1px solid #B8D0C9; border-radius: 5px; padding: 7px; min-height: 21px; background: white; color: #18363E; font-size: 14px; }
+QLineEdit:focus, QComboBox:focus, QSpinBox:focus { border: 2px solid #187D68; padding: 6px; }
+QPushButton { background: #10313A; color: white; border: none; border-radius: 5px; padding: 10px 18px; font-size: 14px; font-weight: bold; }
+QPushButton:hover { background: #27515D; }
+QPushButton#btnSorgula { background: #187D68; }
+QPushButton#btnSorgula:hover { background: #116A57; }
+QPushButton#btnTemizle { background: #547478; }
+QTableWidget { background: white; alternate-background-color: #EAF2EF; border: 1px solid #C8DBD6; gridline-color: #D6E4DF; color: #18363E; selection-background-color: #C8EADF; selection-color: #112A36; font-size: 14px; }
+QHeaderView::section { background: #10313A; color: white; padding: 10px; border: 0; font-weight: bold; }</string></property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="verticalLayout">
+    <property name="spacing"><number>14</number></property>
+    <property name="leftMargin"><number>24</number></property>
+    <property name="topMargin"><number>20</number></property>
+    <property name="rightMargin"><number>24</number></property>
+    <property name="bottomMargin"><number>20</number></property>
+    <item><widget class="QLabel" name="lblBaslik">
+     <property name="text"><string>Öğrenci Sorgulama Sistemi</string></property>
+    </widget></item>
+    <item><widget class="QLabel" name="lblAciklama">
+     <property name="text"><string>MongoDB koleksiyonundaki öğrencileri arayın, filtreleyin ve sıralayın.</string></property>
+    </widget></item>
+    <item><widget class="QGroupBox" name="grpFiltre">
+     <property name="title"><string>Arama ve filtreler</string></property>
+     <layout class="QGridLayout" name="gridLayout">
+      <property name="horizontalSpacing"><number>12</number></property>
+      <property name="verticalSpacing"><number>7</number></property>
+      <item row="0" column="0"><widget class="QLabel" name="label_txtNo"><property name="text"><string>Öğrenci No</string></property></widget></item>
+      <item row="1" column="0"><widget class="QLineEdit" name="txtNo">
+       <property name="placeholderText"><string>Örn. 24001</string></property>
+      </widget></item>
+      <item row="0" column="1"><widget class="QLabel" name="label_txtAd"><property name="text"><string>Ad Soyad</string></property></widget></item>
+      <item row="1" column="1"><widget class="QLineEdit" name="txtAd">
+       <property name="placeholderText"><string>Örn. Çelik</string></property>
+      </widget></item>
+      <item row="0" column="2"><widget class="QLabel" name="label_cmbBolum"><property name="text"><string>Bölüm</string></property></widget></item>
+      <item row="1" column="2"><widget class="QComboBox" name="cmbBolum">
+       <item><property name="text"><string>Tümü</string></property></item>
+       <item><property name="text"><string>Yazılım</string></property></item>
+       <item><property name="text"><string>Bilgisayar</string></property></item>
+       <item><property name="text"><string>Elektrik</string></property></item>
+      </widget></item>
+      <item row="0" column="3"><widget class="QLabel" name="label_cmbSinif"><property name="text"><string>Sınıf</string></property></widget></item>
+      <item row="1" column="3"><widget class="QComboBox" name="cmbSinif">
+       <item><property name="text"><string>Tümü</string></property></item>
+       <item><property name="text"><string>1</string></property></item>
+       <item><property name="text"><string>2</string></property></item>
+       <item><property name="text"><string>3</string></property></item>
+       <item><property name="text"><string>4</string></property></item>
+      </widget></item>
+      <item row="2" column="0"><widget class="QLabel" name="label_spinMin"><property name="text"><string>Minimum not</string></property></widget></item>
+      <item row="3" column="0"><widget class="QSpinBox" name="spinMin">
+       <property name="minimum"><number>0</number></property>
+       <property name="maximum"><number>100</number></property>
+       <property name="value"><number>0</number></property>
+      </widget></item>
+      <item row="2" column="1"><widget class="QLabel" name="label_spinMax"><property name="text"><string>Maksimum not</string></property></widget></item>
+      <item row="3" column="1"><widget class="QSpinBox" name="spinMax">
+       <property name="minimum"><number>0</number></property>
+       <property name="maximum"><number>100</number></property>
+       <property name="value"><number>100</number></property>
+      </widget></item>
+      <item row="2" column="2" colspan="2"><widget class="QLabel" name="label_cmbSirala"><property name="text"><string>Sıralama</string></property></widget></item>
+      <item row="3" column="2" colspan="2"><widget class="QComboBox" name="cmbSirala">
+       <item><property name="text"><string>Numara artan</string></property></item>
+       <item><property name="text"><string>Not artan</string></property></item>
+       <item><property name="text"><string>Not azalan</string></property></item>
+       <item><property name="text"><string>En yüksek 5</string></property></item>
+      </widget></item>
+     </layout>
+    </widget></item>
+    <item><layout class="QHBoxLayout" name="buttonLayout">
+     <item><widget class="QPushButton" name="btnSorgula"><property name="text"><string>Sorgula</string></property></widget></item>
+     <item><widget class="QPushButton" name="btnTum"><property name="text"><string>Tümünü listele</string></property></widget></item>
+     <item><widget class="QPushButton" name="btnTemizle"><property name="text"><string>Temizle</string></property></widget></item>
+     <item><spacer name="horizontalSpacer"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property></spacer></item>
+    </layout></item>
+    <item><widget class="QTableWidget" name="tblOgrenciler">
+     <property name="alternatingRowColors"><bool>true</bool></property>
+     <property name="editTriggers"><set>QAbstractItemView::NoEditTriggers</set></property>
+     <property name="selectionMode"><enum>QAbstractItemView::SingleSelection</enum></property>
+     <property name="selectionBehavior"><enum>QAbstractItemView::SelectRows</enum></property>
+     <property name="sortingEnabled"><bool>false</bool></property>
+     <property name="rowCount"><number>0</number></property>
+     <property name="columnCount"><number>5</number></property>
+     <column><property name="text"><string>No</string></property></column>
+     <column><property name="text"><string>Ad Soyad</string></property></column>
+     <column><property name="text"><string>Bölüm</string></property></column>
+     <column><property name="text"><string>Sınıf</string></property></column>
+     <column><property name="text"><string>Not</string></property></column>
+    </widget></item>
+    <item><widget class="QLabel" name="lblSayac">
+     <property name="text"><string>Gösterilen: 0 / Eşleşen: 0</string></property>
+    </widget></item>
+   </layout>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
